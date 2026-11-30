@@ -25,9 +25,7 @@ jobs:
       runner: '["self-hosted","Linux","X64"]'
       platforms: linux/amd64
       gitops_repository: ${{ vars.GITOPS_REPOSITORY }}
-      with:
-        app_name: url-shortener
-        build_args: |
+      build_args: |
           GO_VERSION=${{ vars.GO_VERSION }}
     secrets:
       gitops_pat: ${{ secrets.GITOPS_PAT }}
