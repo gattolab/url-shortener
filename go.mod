@@ -1,6 +1,6 @@
 module github.com/gattolab/url-shortener
 
-go 1.26.1
+go 1.27.3
 
 require (
 	github.com/go-playground/locales v0.14.1
