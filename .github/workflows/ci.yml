@@ -1,0 +1,29 @@
+name: Application CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: app-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: gattolab/ci-templates/.github/workflows/app-ci.yml@main
+    with:
+      app_name: url-shortener
+      runner: '["self-hosted","Linux","X64"]'
+      platforms: linux/amd64
+      gitops_repository: ${{ vars.GITOPS_REPOSITORY }}
+    secrets:
+      gitops_pat: ${{ secrets.GITOPS_PAT }}
