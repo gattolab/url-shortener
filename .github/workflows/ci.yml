@@ -24,6 +24,8 @@ jobs:
       app_name: url-shortener
       runner: '["self-hosted","Linux","X64"]'
       platforms: linux/amd64
+      environment: prod
+      promotion: pull_request
       gitops_repository: ${{ vars.GITOPS_REPOSITORY }}
       build_args: |
           GO_VERSION=${{ vars.GO_VERSION }}
